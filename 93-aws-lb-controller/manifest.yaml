@@ -186,4 +186,4 @@ spec:
   minAvailable: 1        # or minAvailable: 2, never both
   selector:
     matchLabels:
-      component: catalogue       # must match the pod labels
+      component: frontend       # must match the pod labels
