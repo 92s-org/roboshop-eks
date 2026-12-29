@@ -10,7 +10,7 @@ EKS details (resources created, bastion setup, upgrade, rollback, destroy) are i
 |---|---|---|
 | `00-vpc` | Changed | Load balancer tags on public and private subnets |
 | `10-sg` | Changed | 2 new SGs: `eks_control_plane`, `eks_node` |
-| `20-sg-rules` | Changed | 4 new ingress rules for EKS |
+| `20-sg-rules` | Changed | 5 new ingress rules for EKS |
 | `30-bastion` | Changed | Boot script also installs docker, kubectl, eksctl, kubens, k9s and helm, and gives `/var` the remaining disk |
 | `40-databases` | Same code | State key only |
 | `50-backend-alb` | Same code | State key only |
@@ -47,6 +47,7 @@ AWS Load Balancer Controller finds the subnets using these tags.
 | `eks_control_plane` | `eks_node` | 443 | kubelet and pods to API server |
 | `eks_node` | `eks_control_plane` | all | API server to kubelet and webhooks |
 | `eks_node` | `eks_node` | all | Pod to pod across nodes |
+| `eks_node` | `frontend_alb` | 80 | Frontend ALB to frontend pods |
 
 ### 92-eks
 

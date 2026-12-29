@@ -176,3 +176,14 @@ spec:
     name: frontend # route traffic to the awesome-service
     port: 80
   targetGroupName: roboshop-dev-frontend # created in 80-frontend-alb, controller finds the ARN
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: frontend
+  namespace: roboshop
+spec:
+  minAvailable: 1        # or minAvailable: 2, never both
+  selector:
+    matchLabels:
+      component: catalogue       # must match the pod labels

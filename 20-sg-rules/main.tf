@@ -438,3 +438,13 @@ resource "aws_vpc_security_group_ingress_rule" "eks_node_eks_node" {
   referenced_security_group_id   = local.eks_node_sg_id # source, where is traffic coming from
   ip_protocol = "-1" # all ports and protocols
 }
+
+# frontend ALB to frontend pods, pods use the node SG
+resource "aws_vpc_security_group_ingress_rule" "eks_node_frontend_alb" {
+  security_group_id = local.eks_node_sg_id # destination, where you are creating the rule
+
+  referenced_security_group_id   = local.frontend_alb_sg_id # source, where is traffic coming from
+  from_port   = 80
+  ip_protocol = "tcp"
+  to_port     = 80
+}
